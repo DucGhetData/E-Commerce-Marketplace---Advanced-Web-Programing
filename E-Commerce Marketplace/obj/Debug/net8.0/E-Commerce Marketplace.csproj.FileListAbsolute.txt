@@ -1,0 +1,33 @@
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\appsettings.Development.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\appsettings.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\E-Commerce Marketplace.staticwebassets.runtime.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\E-Commerce Marketplace.staticwebassets.endpoints.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\E-Commerce Marketplace.exe
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\E-Commerce Marketplace.deps.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\E-Commerce Marketplace.runtimeconfig.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\E-Commerce Marketplace.dll
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\E-Commerce Marketplace.pdb
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\rpswa.dswa.cache.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.GeneratedMSBuildEditorConfig.editorconfig
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.AssemblyInfoInputs.cache
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.AssemblyInfo.cs
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.csproj.CoreCompileInputs.cache
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.MvcApplicationPartsAssemblyInfo.cache
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.RazorAssemblyInfo.cache
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.RazorAssemblyInfo.cs
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\rjimswa.dswa.cache.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\scopedcss\bundle\E-Commerce Marketplace.styles.css
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\scopedcss\projectbundle\E-Commerce Marketplace.bundle.scp.css
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.build.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.build.json.cache
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.development.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.dll
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\refint\E-Commerce Marketplace.dll
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.pdb
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.genruntimeconfig.cache
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\ref\E-Commerce Marketplace.dll
