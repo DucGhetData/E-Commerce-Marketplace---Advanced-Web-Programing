@@ -5,7 +5,6 @@ namespace E_Commerce_Marketplace.Models
     public class RegisterViewModel
     {
         [Required(ErrorMessage = "Vui lòng nhập họ và tên")]
-        [StringLength(100, ErrorMessage = "Họ tên không được vượt quá 100 ký tự")]
         [Display(Name = "Họ và tên")]
         public string FullName { get; set; }
 
@@ -15,8 +14,7 @@ namespace E_Commerce_Marketplace.Models
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Vui lòng nhập số điện thoại")]
-        [Phone(ErrorMessage = "Số điện thoại không hợp lệ")]
-        [RegularExpression(@"^(0|\+84)[0-9]{9}$", ErrorMessage = "Số điện thoại phải là số Việt Nam hợp lệ")]
+        [RegularExpression(@"^[0-9]{10}$", ErrorMessage = "Số điện thoại phải có 10 chữ số")]
         [Display(Name = "Số điện thoại")]
         public string PhoneNumber { get; set; }
 
@@ -28,9 +26,8 @@ namespace E_Commerce_Marketplace.Models
 
         [Required(ErrorMessage = "Vui lòng xác nhận mật khẩu")]
         [DataType(DataType.Password)]
-        [Display(Name = "Xác nhận mật khẩu")]
         [Compare("Password", ErrorMessage = "Mật khẩu xác nhận không khớp")]
+        [Display(Name = "Xác nhận mật khẩu")]
         public string ConfirmPassword { get; set; }
     }
 }
-

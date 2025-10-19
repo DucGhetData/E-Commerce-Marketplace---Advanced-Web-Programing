@@ -4,9 +4,9 @@ namespace E_Commerce_Marketplace.Models
 {
     public class LoginViewModel
     {
-        [Required(ErrorMessage = "Vui lòng nhập email/số điện thoại")]
-        [Display(Name = "Email/Số điện thoại")]
-        public string Email { get; set; }
+        [Required(ErrorMessage = "Vui lòng nhập email hoặc tên đăng nhập")]
+        [Display(Name = "Email hoặc tên đăng nhập")]
+        public string EmailOrUsername { get; set; }
 
         [Required(ErrorMessage = "Vui lòng nhập mật khẩu")]
         [DataType(DataType.Password)]

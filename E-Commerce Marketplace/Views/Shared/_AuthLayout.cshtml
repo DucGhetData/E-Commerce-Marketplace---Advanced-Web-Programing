@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EShop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .auth-header {
+            background-color: #fff;
+        }
+
+            .auth-header img {
+                height: 40px;
+            }
+
+            .auth-header h4 {
+                font-family: 'Arial', sans-serif;
+                font-weight: 700;
+                color: #6366F1;
+            }
+
+            .auth-header h5 {
+                font-family: 'Arial', sans-serif;
+                font-weight: 500;
+                color: #333;
+            }
+
+            .auth-header a:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+    <header class="auth-header py-3 border-bottom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Logo bên trái -->
+            <div class="d-flex align-items-center">
+                <img src="~/images/shopee-logo.png" alt="Logo" style="height: 40px;" class="me-2" />
+                <h4 class="m-0 text-danger fw-bold">Eshop</h4>
+                <h5 class="m-0 ms-2 fw-semibold text-dark">Đăng nhập</h5>
+            </div>
+
+            <!-- Liên kết trợ giúp bên phải -->
+            <div>
+                <a href="#" class="text-danger text-decoration-none fw-semibold">
+                    Bạn cần giúp đỡ?
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="auth-content">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Chăm sóc khách hàng</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Trung tâm trợ giúp</a></li>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Hướng dẫn bán hàng</a></li>
+                        <li><a href="#">Thanh toán</a></li>
+                        <li><a href="#">Vận chuyển</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Về chúng tôi</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                        <li><a href="#">Điều khoản</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Chính sách cookie</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Thanh toán</h5>
+                    <div class="payment-methods">
+                        <img src="~/images/visa.png" alt="Visa" />
+                        <img src="~/images/mastercard.png" alt="Mastercard" />
+                        <img src="~/images/momo.png" alt="Momo" />
+                        <img src="~/images/zalopay.png" alt="ZaloPay" />
+                    </div>
+                    <h5 class="mt-3">Vận chuyển</h5>
+                    <div class="shipping-methods">
+                        <img src="~/images/ghn.png" alt="GHN" />
+                        <img src="~/images/ghtk.png" alt="GHTK" />
+                        <img src="~/images/vnpost.png" alt="VNPost" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Theo dõi chúng tôi</h5>
+                    <ul class="footer-social">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                    <h5 class="mt-3">Tải ứng dụng</h5>
+                    <div class="app-download">
+                        <img src="~/images/qr-code.png" alt="QR Code" class="qr-code" />
+                        <div class="app-links">
+                            <img src="~/images/app-store.png" alt="App Store" />
+                            <img src="~/images/google-play.png" alt="Google Play" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EShop. Bản quyền thuộc về công ty TNHH EShop.</p>
+                <p>Địa chỉ: 123 Đường ABC, Quận XYZ, TP. Hà Nội</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
