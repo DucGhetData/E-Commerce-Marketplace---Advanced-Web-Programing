@@ -1,0 +1,127 @@
+﻿@model E_Commerce_Marketplace.Models.Entities.Product
+@{
+    ViewData["Title"] = "Thêm sản phẩm mới";
+    Layout = "_SellerLayout";
+    var shopId = ViewBag.ShopId;
+}
+<div class="dashboard-content">
+    <div class="header-bar">
+        <h2>Thêm sản phẩm mới</h2>
+        <a href="@Url.Action("Manage", "Products")" class="btn-primary">Quay lại</a>
+    </div>
+
+    <form id="addProductForm" enctype="multipart/form-data">
+        <div class="card">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Tên sản phẩm</label>
+                    <input type="text" name="ProductName" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Danh mục</label>
+                    <select name="CategoryId" class="form-select" required>
+                        <option value="">-- Chọn danh mục --</option>
+                        @foreach (var cat in ViewBag.Categories)
+                        {
+                            <option value="@cat.CategoryId">@cat.CategoryName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mô tả</label>
+                    <textarea name="Description" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ảnh sản phẩm</label>
+                    <input type="file" name="ProductImage" accept="image/*" class="form-control" />
+                </div>
+
+                <hr />
+                <h4>Biến thể sản phẩm</h4>
+
+                <table class="table table-bordered mt-3" id="variantTable">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Thuộc tính (VD: Màu: Đỏ; Size: M)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <button type="button" id="addVariantBtn" class="btn btn-outline-primary">+ Thêm biến thể</button>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn-primary">Lưu sản phẩm</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts{
+    <script>
+        // -- Thêm biến thể --
+        document.getElementById('addVariantBtn').addEventListener('click', function () {
+            const tbody = document.querySelector('#variantTable tbody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><input type="text" name="Sku" class="form-control" required></td>
+                <td><input type="number" name="Price" class="form-control" min="0" required></td>
+                <td><input type="number" name="StockQuantity" class="form-control" min="0" required></td>
+                <td><input type="text" name="Attributes" class="form-control" placeholder="Màu: Đỏ; Size: M" required></td>
+                <td><button type="button" class="btn btn-danger btn-sm remove-variant">X</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // --- Xóa biến thể ---
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('remove-variant')) {
+                e.target.closest('tr').remove();
+            }
+        });
+
+        // --- Gửi form qua AJAX ---
+        document.getElementById('addProductForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const variants = [];
+
+            document.querySelectorAll('#variantTable tbody tr').forEach(row => {
+                const v = {
+                    Sku: row.querySelector('[name="Sku"]').value,
+                    Price: parseFloat(row.querySelector('[name="Price"]').value),
+                    StockQuantity: parseInt(row.querySelector('[name="StockQuantity"]').value),
+                    Attributes: row.querySelector('[name="Attributes"]').value
+                };
+                variants.push(v);
+            });
+
+            formData.append("VariantsJson", JSON.stringify(variants));
+            formData.append("shopId", "@ViewBag.ShopId");
+
+            fetch('@Url.Action("AddProduct", "Products")', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Thêm sản phẩm thành công!");
+                   window.location.href = '@Url.Action("Manage", "Products")?shopId=@ViewBag.ShopId';
+                } else {
+                    alert("Lỗi: " + data.message);
+                }
+            })
+            .catch(err => alert("Lỗi khi gửi dữ liệu: " + err));
+        });
+    </script>
+}

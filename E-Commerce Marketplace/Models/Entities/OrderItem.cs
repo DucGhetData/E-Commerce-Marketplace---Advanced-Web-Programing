@@ -12,9 +12,9 @@ namespace E_Commerce_Marketplace.Models.Entities
         public string OrderItemId { get; set; } = Guid.NewGuid().ToString();
 
         [Required]
-        [Column("order_id")]
+        [Column("shop_order_id")]
         [StringLength(36)]
-        public string OrderId { get; set; }
+        public string ShopOrderId { get; set; }
 
         [Required]
         [Column("variant_id")]
@@ -28,8 +28,8 @@ namespace E_Commerce_Marketplace.Models.Entities
         [Column("price_at_purchase")]
         public decimal PriceAtPurchase { get; set; }
 
-        [ForeignKey("OrderId")]
-        public virtual Order Order { get; set; }
+        [ForeignKey("ShopOrderId")]
+        public virtual ShopOrder ShopOrder { get; set; }
 
         [ForeignKey("VariantId")]
         public virtual ProductVariant Variant { get; set; }

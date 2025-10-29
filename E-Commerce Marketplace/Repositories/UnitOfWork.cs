@@ -9,11 +9,13 @@ namespace E_Commerce_Marketplace.Repositories
         private IDbContextTransaction _transaction;
 
         public IUserRepository Users { get; private set; }
+        public IShopRepository Shops { get; private set; }
 
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
             Users = new UserRepository(_context);
+            Shops = new ShopRepository(_context);
         }
 
         public async Task<int> SaveChangesAsync()

@@ -25,7 +25,6 @@ F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debu
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.build.json.cache
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.development.json
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.dll
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\refint\E-Commerce Marketplace.dll
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.pdb
@@ -171,3 +170,5 @@ F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debu
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commerce Marketplace.csproj.AssemblyReference.cache
 F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\E-Commer.0FD21461.Up2Date
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\bin\Debug\net8.0\Newtonsoft.Json.dll
+F:\E-Commerce Marketplace\E-Commerce Marketplace\E-Commerce Marketplace\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

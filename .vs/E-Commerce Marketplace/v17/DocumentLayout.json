@@ -3,24 +3,28 @@
   "WorkspaceRootPath": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\wwwroot\\css\\home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\wwwroot\\css\\home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|f:\\e-commerce marketplace\\e-commerce marketplace\\e-commerce marketplace\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5E038F8-F172-4EED-9F20-048D25D08B88}|E-Commerce Marketplace\\E-Commerce Marketplace.csproj|solutionrelative:e-commerce marketplace\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,75 +34,92 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 7,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "E-Commerce Marketplace\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAOkAAAAAAAAAAAAAACUAAABMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-19T09:20:02.617Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
-              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-19T09:19:56.688Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Auth\\Login.cshtml",
-              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Views\\Auth\\Login.cshtml",
-              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Auth\\Login.cshtml",
-              "RelativeToolTip": "E-Commerce Marketplace\\Views\\Auth\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-19T09:19:01.765Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "IAuthService.cs",
-              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Services\\IAuthService.cs",
-              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Services\\IAuthService.cs",
-              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Services\\IAuthService.cs",
-              "RelativeToolTip": "E-Commerce Marketplace\\Services\\IAuthService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-19T09:14:59.011Z",
+              "Title": "home.css",
+              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\wwwroot\\css\\home.css",
+              "RelativeDocumentMoniker": "E-Commerce Marketplace\\wwwroot\\css\\home.css",
+              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\wwwroot\\css\\home.css",
+              "RelativeToolTip": "E-Commerce Marketplace\\wwwroot\\css\\home.css",
+              "ViewState": "AgIAAOMAAAAAAAAAAAAYwOQAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-28T15:56:05.265Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Controllers\\AuthController.cs",
-              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "E-Commerce Marketplace\\Controllers\\AuthController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHUAAAABAAAAAAAAAA==",
+              "Title": "site.css",
+              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "E-Commerce Marketplace\\wwwroot\\css\\site.css",
+              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "E-Commerce Marketplace\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAIwBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-28T15:52:20.164Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductService.cs",
+              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Services\\ProductService.cs",
+              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Services\\ProductService.cs",
+              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Services\\ProductService.cs",
+              "RelativeToolTip": "E-Commerce Marketplace\\Services\\ProductService.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAuwBoAAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-19T09:09:48.938Z",
+              "WhenOpened": "2025-10-28T15:45:38.401Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Home\\Details.cshtml",
+              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Views\\Home\\Details.cshtml",
+              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Home\\Details.cshtml",
+              "RelativeToolTip": "E-Commerce Marketplace\\Views\\Home\\Details.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAYAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T15:34:00.68Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Controllers\\HomeController.cs",
+              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "E-Commerce Marketplace\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T15:26:02.158Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
+              "ToolTip": "F:\\E-Commerce Marketplace\\E-Commerce Marketplace\\E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "E-Commerce Marketplace\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAAALYAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-26T08:44:34.915Z",
               "EditorCaption": ""
             }
           ]

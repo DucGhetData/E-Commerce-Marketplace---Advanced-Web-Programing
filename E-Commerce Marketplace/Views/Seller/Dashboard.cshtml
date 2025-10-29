@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Bảng điều khiển người bán";
+    var shopId = ViewBag.ShopId;
+    Layout = "_SellerLayout";
+}
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+<div class="seller-dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-store"></i>
+            <span>Seller Center</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/Seller/Dashboard" class="active"><i class="fas fa-chart-line"></i> Tổng quan</a></li>
+            <li><a href="/Products/Manage?shopId=@shopId"><i class="fas fa-box"></i> Quản lý sản phẩm</a></li>
+            <li><a href="/Orders/ManageOrders?shopId=@shopId"><i class="fas fa-receipt"></i> Đơn hàng</a></li>
+            <li><a href="/Reports/Revenue?shopId=@shopId"><i class="fas fa-dollar-sign"></i> Doanh thu</a></li>
+            <li><a href="/Shop/Settings?shopId=@shopId"><i class="fas fa-cog"></i> Cài đặt shop</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main class="dashboard-content">
+        <h2><i class="fas fa-chart-line"></i> Bảng điều khiển</h2>
+        <p>Chào mừng bạn quay lại! Hãy cùng xem hiệu suất kinh doanh của shop nhé.</p>
+
+        <div class="dashboard-grid">
+            <div class="card purple">
+                <i class="fas fa-box"></i>
+                <div>
+                    <h3>Sản phẩm</h3>
+                    <p>Quản lý danh sách sản phẩm của shop</p>
+                </div>
+                <a href="/Products/Manage?shopId=@shopId" class="btn-primary">Truy cập</a>
+            </div>
+
+            <div class="card blue">
+                <i class="fas fa-receipt"></i>
+                <div>
+                    <h3>Đơn hàng</h3>
+                    <p>Xem và xử lý các đơn hàng của khách</p>
+                </div>
+                <a href="/Orders/ManageOrders?shopId=@shopId" class="btn-primary">Truy cập</a>
+            </div>
+
+            <div class="card green">
+                <i class="fas fa-dollar-sign"></i>
+                <div>
+                    <h3>Doanh thu</h3>
+                    <p>Theo dõi tình hình doanh số của shop</p>
+                </div>
+                <a href="/Reports/Revenue?shopId=@shopId" class="btn-primary">Xem báo cáo</a>
+            </div>
+
+            <div class="card gray">
+                <i class="fas fa-cog"></i>
+                <div>
+                    <h3>Cài đặt</h3>
+                    <p>Tùy chỉnh thông tin và logo gian hàng</p>
+                </div>
+                <a href="/Shop/Settings?shopId=@shopId" class="btn-primary">Cấu hình</a>
+            </div>
+        </div>
+    </main>
+</div>

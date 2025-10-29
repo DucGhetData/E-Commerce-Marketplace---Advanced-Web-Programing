@@ -1,0 +1,77 @@
+﻿@model E_Commerce_Marketplace.Models.Entities.Product
+@using System.Linq
+
+@{
+    ViewData["Title"] = Model.ProductName;
+    var minPrice = Model.Variants?.Any() == true ? Model.Variants.Min(v => v.Price) : 0m;
+    Layout = "_Layout";
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="~/css/details.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="product-container">
+        <!-- Image -->
+        <div class="product-image">
+            <img src="@Model.ProductImage" alt="@Model.ProductName" />
+        </div>
+
+        <!-- Info -->
+        <div class="product-info">
+            <h2 class="product-title">@Model.ProductName</h2>
+            <div class="shop-name"><i class="fas fa-store"></i> @Model.Shop?.ShopName</div>
+
+            <div class="product-price">@minPrice.ToString("N0")₫</div>
+            <p class="product-desc">@Model.Description</p>
+
+            @if (Model.Variants?.Any() == true)
+            {
+                <h5>Chọn biến thể:</h5>
+                <div class="variants">
+                    @foreach (var variant in Model.Variants)
+                    {
+                        <button class="variant-btn">@variant.Attributes - @variant.Price.ToString("N0")₫</button>
+                    }
+                </div>
+            }
+
+            <div class="actions">
+                <button class="btn-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+                <button class="btn-buy"><i class="fas fa-bolt"></i> Mua ngay</button>
+            </div>
+
+            <div class="product-meta">
+                <p><i class="fas fa-map-marker-alt"></i> Địa chỉ: @Model.Shop?.ShopName ?? "Hà Nội"</p>
+                <p><i class="fas fa-truck"></i> Giao hàng toàn quốc - Đổi trả trong 7 ngày</p>
+                <p><i class="fas fa-shield-alt"></i> Hàng chính hãng, đảm bảo chất lượng</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-section">
+        <h4>Sản phẩm tương tự</h4>
+        <div class="related-grid">
+            @for (int i = 1; i <= 4; i++)
+            {
+                <div class="related-card">
+                    <img src="~/images/product@(i).jpg" alt="Sản phẩm @(i)" />
+                    <div class="related-info">
+                        <h5>Sản phẩm @(i)</h5>
+                        <div class="price">@((i * 90000).ToString("N0"))₫</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.variant-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>

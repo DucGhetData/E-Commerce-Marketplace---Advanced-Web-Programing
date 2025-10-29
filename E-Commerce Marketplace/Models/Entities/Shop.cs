@@ -13,7 +13,7 @@ namespace E_Commerce_Marketplace.Models.Entities
 
         [Required]
         [Column("owner_id")]
-        [StringLength(255)]
+        [StringLength(36)]
         public string OwnerId { get; set; }
 
         [Required]
@@ -33,5 +33,7 @@ namespace E_Commerce_Marketplace.Models.Entities
         [ForeignKey("OwnerId")]
         public virtual User Owner { get; set; }
         public virtual ICollection<Product> Products { get; set; }
+        public ICollection<ShopOrder> ShopOrders { get; set; } = new List<ShopOrder>();
+
     }
 }

@@ -114,5 +114,7 @@ namespace E_Commerce_Marketplace.Controllers
             var available = await _authService.IsPhoneNumberAvailableAsync(phoneNumber);
             return Json(new { available });
         }
+
+      
     }
 }

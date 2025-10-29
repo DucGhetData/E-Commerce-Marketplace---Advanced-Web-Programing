@@ -1,0 +1,245 @@
+﻿@model E_Commerce_Marketplace.Models.Entities.Product
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    Layout = "_SellerLayout";
+    var categories = ViewBag.Categories as List<E_Commerce_Marketplace.Models.Entities.Category>;
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #6366F1 0%, #A78BFA 100%);
+        min-height: 100vh;
+        color: #333;
+    }
+
+    .edit-container {
+        max-width: 950px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(99, 102, 241, 0.2);
+        overflow: hidden;
+        animation: fadeIn 0.6s ease;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .edit-header {
+        background: linear-gradient(90deg, #6366F1, #7C3AED);
+        color: white;
+        padding: 20px 30px;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .edit-body { padding: 30px; }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+        font-weight: 600;
+        color: #4F46E5;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .form-control, select, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        font-size: 15px;
+        transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #6366F1;
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    .product-image-preview {
+        max-width: 160px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 12px;
+    }
+
+    .btn-save {
+        background: linear-gradient(90deg, #6366F1, #7C3AED);
+        border: none;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-save:hover {
+        background: linear-gradient(90deg, #7C3AED, #6366F1);
+        transform: translateY(-2px);
+    }
+
+    /* === BẢNG BIẾN THỂ === */
+    .variant-section { margin-top: 25px; }
+    table.variant-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    table.variant-table th, table.variant-table td {
+        border: 1px solid #e5e7eb;
+        padding: 10px;
+        text-align: center;
+    }
+
+    table.variant-table th {
+        background: #f3f4f6;
+        color: #4F46E5;
+        font-weight: 600;
+    }
+
+    .btn-add-variant, .btn-remove-variant {
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-add-variant {
+        background: #4F46E5;
+        color: white;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .btn-add-variant:hover { background: #6366F1; }
+
+    .btn-remove-variant {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-remove-variant:hover { background: #dc2626; }
+</style>
+
+<div class="edit-container">
+    <div class="edit-header">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span>Chỉnh sửa sản phẩm</span>
+    </div>
+
+    <div class="edit-body">
+        <form asp-action="EditProduct" asp-controller="Products" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="ProductId" value="@Model.ProductId" />
+
+            <div class="form-group">
+                <label>Tên sản phẩm</label>
+                <input type="text" name="ProductName" class="form-control" value="@Model.ProductName" required />
+            </div>
+
+            <div class="form-group">
+                <label>Danh mục</label>
+                <select name="CategoryId" class="form-control">
+                    <option value="">-- Chọn danh mục --</option>
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.CategoryId" @@(c.CategoryId == Model.CategoryId ? "selected" : "")>@c.CategoryName</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ảnh sản phẩm</label><br />
+                @if (!string.IsNullOrEmpty(Model.ProductImage))
+                {
+                    <img src="@Model.ProductImage" class="product-image-preview" alt="@Model.ProductName" />
+                }
+                <input type="file" name="ProductImage" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+                <label>Mô tả</label>
+                <textarea name="Description" rows="4" class="form-control">@Model.Description</textarea>
+            </div>
+
+            <!-- ==== BIẾN THỂ ==== -->
+            <div class="variant-section">
+                <label><i class="fa-solid fa-layer-group"></i> Biến thể sản phẩm</label>
+
+                <table class="variant-table" id="variantTable">
+                    <thead>
+                        <tr>
+                            <th>Thuộc tính</th>
+                            <th>Giá bán</th>
+                            <th>Tồn kho</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Variants != null && Model.Variants.Any())
+                        {
+                            foreach (var v in Model.Variants)
+                            {
+                                <tr>
+                                    <td>
+                                        <input type="hidden" name="VariantIds" value="@v.VariantId" />
+                                        <input type="text" name="VariantAttributes" class="form-control" value="@v.Attributes" />
+                                    </td>
+                                    <td><input type="number" name="VariantPrices" class="form-control" value="@v.Price" /></td>
+                                    <td><input type="number" name="VariantStocks" class="form-control" value="@v.StockQuantity" /></td>
+                                    <td><button type="button" class="btn-remove-variant"><i class="fa-solid fa-trash"></i></button></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+
+                <button type="button" class="btn-add-variant" id="btnAddVariant">
+                    <i class="fa-solid fa-plus"></i> Thêm biến thể
+                </button>
+            </div>
+
+            <div style="text-align: right; margin-top: 30px;">
+                <button type="submit" class="btn-save"><i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Thêm biến thể mới
+        document.getElementById("btnAddVariant").addEventListener("click", function () {
+            const tbody = document.querySelector("#variantTable tbody");
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td><input type="hidden" name="VariantIds" value="" />
+                    <input type="text" name="VariantAttributes" class="form-control" placeholder="VD: Màu xanh, Size M" />
+                </td>
+                <td><input type="number" name="VariantPrices" class="form-control" value="0" /></td>
+                <td><input type="number" name="VariantStocks" class="form-control" value="0" /></td>
+                <td><button type="button" class="btn-remove-variant"><i class="fa-solid fa-trash"></i></button></td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Xóa dòng biến thể
+        document.addEventListener("click", function (e) {
+            if (e.target.closest(".btn-remove-variant")) {
+                e.target.closest("tr").remove();
+            }
+        });
+    </script>
+}

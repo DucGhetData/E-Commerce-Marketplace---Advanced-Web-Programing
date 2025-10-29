@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Seller Center</title>
+
+    <!-- Giữ lại các link CSS quan trọng -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="seller-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-store"></i> Seller Center
+            </div>
+            <ul class="menu">
+                <li><a href="/Seller/Dashboard"><i class="fas fa-chart-line"></i> Tổng quan</a></li>
+                <li><a href="/Products/Manage"><i class="fas fa-box"></i> Quản lý sản phẩm</a></li>
+                <li><a href="/Orders/ManageOrders"><i class="fas fa-receipt"></i> Đơn hàng</a></li>
+                <li><a href="/Reports/Revenue"><i class="fas fa-dollar-sign"></i> Doanh thu</a></li>
+                <li><a href="/Shop/Settings"><i class="fas fa-cog"></i> Cài đặt</a></li>
+            </ul>
+        </aside>
+
+        <!-- Nội dung chính -->
+        <main class="seller-content">
+            <button class="toggle-sidebar d-lg-none" onclick="document.querySelector('.sidebar').classList.toggle('active')">
+                <i class="fas fa-bars"></i>
+            </button>
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
+
+<style>
+    /* --- SELLER LAYOUT --- */
+    .seller-layout {
+        display: flex;
+        min-height: 100vh;
+        background: #f9fafb;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .sidebar {
+        width: 240px;
+        background: #fff;
+        border-right: 1px solid #e5e7eb;
+        padding: 20px;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #6366F1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+            .sidebar-menu a:hover,
+            .sidebar-menu a.active {
+                background: #eef2ff;
+                color: #6366F1;
+            }
+
+    .seller-content {
+        flex: 1;
+        margin-left: 240px;
+        padding: 30px;
+        width: 100%;
+        transition: margin 0.3s ease;
+    }
+
+    /* --- RESPONSIVE --- */
+    @@media (max-width: 992px) {
+        .sidebar
+
+    {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .seller-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .toggle-sidebar {
+        display: inline-block;
+        background: #6366F1;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+
+    }
+</style>
+

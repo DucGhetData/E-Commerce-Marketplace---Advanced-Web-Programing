@@ -1,0 +1,219 @@
+﻿@model IEnumerable<E_Commerce_Marketplace.Models.Entities.Product>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    var shopId = ViewBag.ShopId;
+    Layout = "_SellerLayout";
+}
+
+<div class="seller-dashboard">
+    
+    <!-- Main content -->
+    <main class="dashboard-content">
+        <div class="header-bar">
+            <h2><i class="fas fa-box"></i> Danh sách sản phẩm</h2>
+            <a href="/Products/AddProduct?shopId=@shopId" class="btn-primary">
+                <i class="fas fa-plus"></i> Thêm sản phẩm
+            </a>
+        </div>
+
+        <div class="product-list">
+            @if (!Model.Any())
+            {
+                <p class="empty">Chưa có sản phẩm nào.</p>
+            }
+            else
+            {
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Biến thể</th>
+                            <th>Ngày tạo</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@p.ProductImage" alt="@p.ProductName" class="product-img" />
+                                </td>
+                                <td>@p.ProductName</td>
+                                <td>@p.Category?.CategoryName</td>
+                                <td>
+                                    @if (p.Variants != null && p.Variants.Any())
+                                    {
+                                        <ul class="variant-list">
+                                            @foreach (var v in p.Variants)
+                                            {
+                                                <li>@v.Attributes - @v.Price.ToString("N0")₫ (Kho: @v.StockQuantity)</li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <span class="no-variant">Chưa có</span>
+                                    }
+                                </td>
+                                <td>@p.CreateAt.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    <a href="/Products/Edit/@p.ProductId" class="btn-edit"><i class="fas fa-edit"></i></a>
+                                    <button class="btn-delete" data-id="@p.ProductId"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </main>
+</div>
+
+<style>
+    /* --- DASHBOARD MANAGE --- */
+    .header-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .header-bar h2 {
+            font-size: 1.3rem;
+            color: #1e293b;
+        }
+
+    .btn-primary {
+        background: #6366F1;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background: #4f46e5;
+        }
+
+    .product-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+        .product-table th, .product-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: left;
+            vertical-align: top;
+        }
+
+    .product-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .variant-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .variant-list li {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+    .btn-edit, .btn-delete {
+        border: none;
+        background: none;
+        cursor: pointer;
+        margin-right: 8px;
+        font-size: 1rem;
+        color: #6366F1;
+    }
+
+    .btn-delete {
+        color: #ef4444;
+    }
+
+    .btn-edit:hover {
+        color: #4f46e5;
+    }
+
+    .btn-delete:hover {
+        color: #dc2626;
+    }
+
+    .empty {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 1rem;
+        padding: 40px 0;
+    }
+
+    /* --- RESPONSIVE --- */
+    @@media (max-width: 992px) {
+        .header-bar
+
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .product-table th:nth-child(3),
+    .product-table td:nth-child(3),
+    .product-table th:nth-child(4),
+    .product-table td:nth-child(4) {
+        display: none; /* Ẩn cột Danh mục & Biến thể để gọn hơn trên mobile */
+    }
+
+    .product-img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .btn-edit, .btn-delete {
+        font-size: 0.9rem;
+    }
+
+    }
+</style>
+
+@section Scripts{
+    <script>
+        document.addEventListener("DOMContentLoaded", ()=>{
+            document.querySelectorAll(".btn-delete").forEach(btn =>{
+                btn.addEventListener("click", async () =>{
+                    if(!confirm("Bạn có chắc muốn xóa sản phẩm này không?")) return;
+
+                    const productId = btn.dataset.id;
+                    const response = await fetch('/Products/Delete', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: `id=${productId}`
+                    });
+                    const result = await response.json();
+
+                    if (result.success) {
+                        btn.closest("tr").remove();
+                    } else {
+                        alert("Lỗi: " + result.message);
+                    }
+                });
+            });
+        });
+    </script>
+}

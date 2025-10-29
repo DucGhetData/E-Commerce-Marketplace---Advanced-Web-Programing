@@ -1,4 +1,4 @@
-﻿using E_Commerce_Marketplace.Models.Entities;
+﻿    using E_Commerce_Marketplace.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce_Marketplace.Data
@@ -18,6 +18,8 @@ namespace E_Commerce_Marketplace.Data
         public DbSet<Product> Products { get; set; }
         public DbSet<ProductVariant> ProductVariants { get; set; }
         public DbSet<Order> Orders { get; set; }
+        public DbSet<ShopOrder> ShopOrders { get; set; }
+
         public DbSet<OrderItem> OrderItems { get; set; }
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Cart> Carts { get; set; }
@@ -78,19 +80,21 @@ namespace E_Commerce_Marketplace.Data
                 .Property(p => p.Amount)
                 .HasPrecision(10, 2);
 
-            // Configure relationships
+            // ===== User ↔ Address =====
             modelBuilder.Entity<User>()
                 .HasMany(u => u.Addresses)
                 .WithOne(a => a.User)
                 .HasForeignKey(a => a.UserId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            // ===== User ↔ Shop =====
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Shop)
                 .WithOne(s => s.Owner)
                 .HasForeignKey<Shop>(s => s.OwnerId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            // ===== Product ↔ Category, Shop =====
             modelBuilder.Entity<Product>()
                 .HasOne(p => p.Category)
                 .WithMany(c => c.Products)
@@ -103,12 +107,14 @@ namespace E_Commerce_Marketplace.Data
                 .HasForeignKey(p => p.ShopId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            // ===== ProductVariant ↔ Product =====
             modelBuilder.Entity<ProductVariant>()
                 .HasOne(pv => pv.Product)
                 .WithMany(p => p.Variants)
                 .HasForeignKey(pv => pv.ProductId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            // ===== Order ↔ User, Address =====
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.User)
                 .WithMany(u => u.Orders)
@@ -121,29 +127,51 @@ namespace E_Commerce_Marketplace.Data
                 .HasForeignKey(o => o.ShipingAddressId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            modelBuilder.Entity<OrderItem>()
-                .HasOne(oi => oi.Order)
-                .WithMany(o => o.OrderItems)
-                .HasForeignKey(oi => oi.OrderId)
+            // ===== ShopOrder ↔ Order, Shop =====
+            modelBuilder.Entity<ShopOrder>()
+                .HasOne(so => so.Order)
+                .WithMany(o => o.ShopOrders)
+                .HasForeignKey(so => so.OrderId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            modelBuilder.Entity<ShopOrder>()
+                .HasOne(so => so.Shop)
+                .WithMany(s => s.ShopOrders)
+                .HasForeignKey(so => so.ShopId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            // ===== ShopOrder ↔ OrderItems =====
+            modelBuilder.Entity<ShopOrder>()
+                .HasMany(so => so.OrderItems)
+                .WithOne(oi => oi.ShopOrder)
+                .HasForeignKey(oi => oi.ShopOrderId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<ShopOrder>()
+                .Property(so => so.SubtotalAmount)
+                .HasPrecision(10, 2);
+
+            // ===== OrderItem ↔ Variant =====
             modelBuilder.Entity<OrderItem>()
                 .HasOne(oi => oi.Variant)
                 .WithMany(v => v.OrderItems)
                 .HasForeignKey(oi => oi.VariantId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            // ===== Payment ↔ Order =====
             modelBuilder.Entity<Payment>()
                 .HasOne(p => p.Order)
                 .WithMany(o => o.Payments)
                 .HasForeignKey(p => p.OrderId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            // ===== Cart ↔ User =====
             modelBuilder.Entity<Cart>()
                 .HasOne(c => c.User)
                 .WithOne(u => u.Cart)
                 .HasForeignKey<Cart>(c => c.UserId);
 
+            // ===== CartItem ↔ Cart, Variant =====
             modelBuilder.Entity<CartItem>()
                 .HasOne(ci => ci.Cart)
                 .WithMany(c => c.CartItems)
@@ -155,6 +183,7 @@ namespace E_Commerce_Marketplace.Data
                 .WithMany(v => v.CartItems)
                 .HasForeignKey(ci => ci.VariantId)
                 .OnDelete(DeleteBehavior.NoAction);
+
         }
     }
 }

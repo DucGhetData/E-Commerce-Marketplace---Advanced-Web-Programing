@@ -95,7 +95,7 @@ a {
 }
 
 .dropdown-menu-custom {
-    display: none;
+    display: none !important;
     position: absolute;
     top: 100%;
     right: 0;
@@ -108,7 +108,7 @@ a {
 }
 
 .user-menu:hover .dropdown-menu-custom {
-    display: block;
+    display: block !important;
 }
 
 .dropdown-menu-custom li {

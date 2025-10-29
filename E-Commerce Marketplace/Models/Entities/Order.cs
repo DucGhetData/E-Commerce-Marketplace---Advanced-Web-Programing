@@ -39,7 +39,9 @@ namespace E_Commerce_Marketplace.Models.Entities
         [ForeignKey("ShipingAddressId")]
         public virtual UserAddress ShippingAddress { get; set; }
 
-        public virtual ICollection<OrderItem> OrderItems { get; set; }
         public virtual ICollection<Payment> Payments { get; set; }
+
+        public ICollection<ShopOrder> ShopOrders { get; set; } = new List<ShopOrder>();
+
     }
 }

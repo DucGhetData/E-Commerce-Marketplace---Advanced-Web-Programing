@@ -226,6 +226,7 @@
     padding-top: 100%;
     overflow: hidden;
     background: var(--bg-light);
+    z-index: 2
 }
 
     .product-image img {
@@ -236,6 +237,11 @@
         height: 100%;
         object-fit: cover;
         transition: transform 0.3s;
+    }
+    .product-image a {
+        position: relative;
+        z-index: 2; /* giúp click vào được ảnh/link */
+        display: block;
     }
 
 .product-card:hover .product-image img {
@@ -255,10 +261,12 @@
     gap: 10px;
     opacity: 0;
     transition: opacity 0.3s;
+    z-index: 1;
 }
 
 .product-card:hover .product-overlay {
     opacity: 1;
+    pointer-events: auto;
 }
 
 .btn-icon {
@@ -273,6 +281,7 @@
     cursor: pointer;
     transition: all 0.3s;
     color: var(--text-dark);
+    pointer-events: auto;
 }
 
     .btn-icon:hover {
